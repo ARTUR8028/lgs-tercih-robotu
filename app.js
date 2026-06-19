@@ -87,9 +87,9 @@ function resetInputFields() {
     const yuzdelikInput = document.getElementById("yuzdelikInput");
     const sliderDisplay = document.getElementById("sliderDisplay");
 
-    if (yuzdelikRange) yuzdelikRange.value = 5;
-    if (yuzdelikInput) yuzdelikInput.value = "5.00";
-    if (sliderDisplay) sliderDisplay.textContent = "5.00";
+    if (yuzdelikRange) yuzdelikRange.value = 0.01;
+    if (yuzdelikInput) yuzdelikInput.value = "0.01";
+    if (sliderDisplay) sliderDisplay.textContent = "0.01";
 }
 
 // =========================
@@ -126,21 +126,12 @@ function setupEventListeners() {
             sliderDisplay.textContent = val;
         });
 
-        yuzdelikInput.addEventListener("input", function () {
-            let value = parseFloat(this.value);
-
-            if (isNaN(value)) {
-                sliderDisplay.textContent = "0.00";
-                return;
-            }
-
-            if (value < 0) value = 0;
-            if (value > 100) value = 100;
-
-            this.value = value;
-            yuzdelikRange.value = value;
-            sliderDisplay.textContent = formatPercent(value);
-        });
+yuzdelikInput.addEventListener("input", function () {
+    // SADECE virgülü düzelt, inputa dokunma
+    this.value = this.value.replace(",", ".");
+    
+    sliderDisplay.textContent = this.value;
+});
 
         yuzdelikInput.addEventListener("blur", function () {
             let value = parseFloat(this.value);
@@ -528,3 +519,5 @@ function tercihSil(index) {
     tercihleriGoster();
     renderSonuclar(sonFiltreSonuclari, getYuzdelikValue());
 }
+
+
