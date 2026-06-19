@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LGS Tercih Robotu 2026</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>🎓 LGS Tercih Robotu 2026</h1>
+        <p class="subtitle">Türkiye Geneli Okullar • Filtrele • Karşılaştır • Tercih Listesi Oluştur</p>
+    </header>
+
+    <main class="layout">
+        <!-- SOL SÜTUN -->
+        <div class="left-column">
+            <!-- Öğrenci Bilgileri -->
+            <section class="panel">
+                <h2>📊 Öğrenci Bilgileri</h2>
+
+                <!-- LGS Yılı -->
+                <div class="year-selection">
+                    <label>📅 LGS Dönemi:</label>
+                    <div class="year-buttons">
+                        <button class="year-btn" data-year="2024" type="button">2024</button>
+                        <button class="year-btn" data-year="2025" type="button">2025</button>
+                        <button class="year-btn active" data-year="2026" type="button">2026</button>
+                    </div>
+                    <div id="yearStatus" class="year-status warning">⚠️ 2026: 2025 verileri kullanılıyor</div>
+                </div>
+
+                <!-- Yüzdelik -->
+                <div class="input-group">
+                    <label for="yuzdelikRange">📈 Yüzdelik Dilim</label>
+
+                    <div class="slider-header">
+                        <span>0</span>
+                        <strong id="sliderDisplay">0.00</strong>
+                        <span>100</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="yuzdelikRange"
+                        min="0"
+                        max="100"
+                        step="0.01
+                        value="0"
+                    />
+
+                    <div class="inline-number-wrap">
+                        <input
+                            type="number"
+                            id="yuzdelikInput"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            value="0.00"
+                            placeholder="Örn: 0.71"
+                        />
+                        <button type="button" id="hesaplaBtn" class="primary-btn inline-btn">🔍 Okulları Listele</button>
+                    </div>
+                    <small class="helper-text">İpucu: Slider ile kaba ayar yap, kutuya yazarak hassas değer gir (örn: 0.71)</small>
+                </div>
+
+                <!-- Filtreler -->
+                <div class="filters-grid">
+                    <div class="input-group">
+                        <label for="sehir">🏙️ Şehir</label>
+                        <select id="sehir">
+                            <option value="">Tüm Şehirler</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="okulTuru">🏫 Okul Türü</label>
+                        <select id="okulTuru">
+                            <option value="">Tüm Türler</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="yabanciDil">🌐 Yabancı Dil</label>
+                        <select id="yabanciDil">
+                            <option value="">Tüm Diller</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Net Hesaplama -->
+            <section class="panel">
+                <h2>📝 Net Hesaplama</h2>
+
+                <table class="net-table">
+                    <thead>
+                        <tr>
+                            <th>Ders</th>
+                            <th>Doğru</th>
+                            <th>Yanlış</th>
+                            <th>Net</th>
+                            <th>Kat.</th>
+                            <th>Ağırlıklı</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr data-katsayi="4" data-max="20">
+                            <td>Türkçe</td>
+                            <td><input type="number" class="dogru" min="0" max="20" placeholder="0" /></td>
+                            <td><input type="number" class="yanlis" min="0" max="20" placeholder="0" /></td>
+                            <td class="net">0.00</td>
+                            <td>4</td>
+                            <td class="agirlikli">0.00</td>
+                        </tr>
+
+                        <tr data-katsayi="4" data-max="20">
+                            <td>Matematik</td>
+                            <td><input type="number" class="dogru" min="0" max="20" placeholder="0" /></td>
+                            <td><input type="number" class="yanlis" min="0" max="20" placeholder="0" /></td>
+                            <td class="net">0.00</td>
+                            <td>4</td>
+                            <td class="agirlikli">0.00</td>
+                        </tr>
+
+                        <tr data-katsayi="4" data-max="20">
+                            <td>Fen Bilimleri</td>
+                            <td><input type="number" class="dogru" min="0" max="20" placeholder="0" /></td>
+                            <td><input type="number" class="yanlis" min="0" max="20" placeholder="0" /></td>
+                            <td class="net">0.00</td>
+                            <td>4</td>
+                            <td class="agirlikli">0.00</td>
+                        </tr>
+
+                        <tr data-katsayi="1" data-max="10">
+                            <td>İnkılap Tarihi</td>
+                            <td><input type="number" class="dogru" min="0" max="10" placeholder="0" /></td>
+                            <td><input type="number" class="yanlis" min="0" max="10" placeholder="0" /></td>
+                            <td class="net">0.00</td>
+                            <td>1</td>
+                            <td class="agirlikli">0.00</td>
+                        </tr>
+
+                        <tr data-katsayi="1" data-max="10">
+                            <td>Din Kültürü</td>
+                            <td><input type="number" class="dogru" min="0" max="10" placeholder="0" /></td>
+                            <td><input type="number" class="yanlis" min="0" max="10" placeholder="0" /></td>
+                            <td class="net">0.00</td>
+                            <td>1</td>
+                            <td class="agirlikli">0.00</td>
+                        </tr>
+
+                        <tr data-katsayi="1" data-max="10">
+                            <td>İngilizce</td>
+                            <td><input type="number" class="dogru" min="0" max="10" placeholder="0" /></td>
+                            <td><input type="number" class="yanlis" min="0" max="10" placeholder="0" /></td>
+                            <td class="net">0.00</td>
+                            <td>1</td>
+                            <td class="agirlikli">0.00</td>
+                        </tr>
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="3"><strong>TOPLAM</strong></td>
+                            <td id="toplamNet"><strong>0.00</strong></td>
+                            <td></td>
+                            <td id="toplamAgirlikli"><strong>0.00</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="puan-box">
+                    <span class="puan-label">📊 Tahmini LGS Puanı:</span>
+                    <span id="lgsPuan" class="puan-value">0.00</span>
+                    <span class="puan-unit">puan</span>
+                </div>
+
+                <p class="puan-formula">Formül: (Ağırlıklı Toplam / 270) × 500</p>
+            </section>
+        </div>
+
+        <!-- SAĞ SÜTUN -->
+        <div class="right-column">
+            <!-- Tercih Listesi -->
+            <section class="panel preference-panel">
+                <div class="panel-top-row">
+                    <h2>✅ Tercih Listesi (<span id="tercihSayisi">0</span>/10)</h2>
+                    <div class="action-buttons">
+                        <button type="button" id="printBtn" class="secondary-btn">🖨️ Yazdır</button>
+                        <button type="button" id="clearPrefsBtn" class="secondary-btn danger-outline">🗑️ Temizle</button>
+                    </div>
+                </div>
+
+                <div id="tercihListesi" class="tercih-listesi">
+                    <p class="empty-state">Henüz tercih eklenmedi.</p>
+                </div>
+            </section>
+
+            <!-- Okul Listesi -->
+            <section class="panel sonuclar-panel">
+                <div class="panel-top-row">
+                    <h2>📋 Okul Listesi (<span id="okulSayisi">0</span> okul)</h2>
+                </div>
+
+                <p id="veriStats" class="veri-stats"></p>
+
+                <div id="sonuclar" class="sonuclar-container">
+                    <p class="empty-state">Yüzdelik diliminizi girin ve “Okulları Listele” butonuna tıklayın.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Durum Açıklaması:</strong></p>
+        <div class="legend">
+            <span class="legend-item uygun">🟢 Uygun</span>
+            <span class="legend-item sinirda">🟡 Sınırda</span>
+            <span class="legend-item riskli">🔴 Riskli</span>
+        </div>
+        <p class="copyright">© 2026 LGS Tercih Robotu</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
